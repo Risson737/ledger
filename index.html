@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>里森的記帳本</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF8FA8">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="里森的記帳本">
+<style>
+  html, body { margin:0; padding:0; background:#FBF6EC; }
+  #app { max-width:480px; margin:0 auto; border-radius:0 !important; border:none !important; min-height:100vh; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap');
+
+  :root{
+    --bg:#FBF6EC;
+    --card:#FFFFFF;
+    --ink:#3A3226;
+    --muted:#AFA48F;
+    --line:#F0E7D6;
+    --accent:#FF8FA8;
+    --accent-deep:#F4678E;
+
+    --c-food:#F7B8C6;
+    --c-med:#A6CBEE;
+    --c-shop:#F7D989;
+    --c-sub:#B7DFBB;
+    --c-phone:#CDB3E6;
+    --c-loan:#F5BE97;
+    --c-other:#9FE0D4;
+  }
+  #app *{box-sizing:border-box;}
+  #app{
+    font-family:'Noto Sans TC', sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    border-radius:26px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+
+  .lb-head{
+    padding:22px 20px 26px;
+    text-align:center;
+    position:relative;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(247,184,198,.5) 0%, transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(166,203,238,.5) 0%, transparent 45%),
+      radial-gradient(circle at 90% 85%, rgba(247,217,137,.45) 0%, transparent 40%),
+      var(--bg);
+  }
+  .lb-title{
+    font-family:'Baloo 2', 'Noto Sans TC', sans-serif;
+    font-weight:800;
+    font-size:22px;
+    margin:0 0 2px;
+    display:flex; align-items:center; justify-content:center; gap:7px;
+  }
+  .lb-sub{
+    font-size:11px; color:var(--muted); letter-spacing:1px; margin:0 0 14px;
+  }
+
+  .donut-wrap{
+    position:relative;
+    width:172px; height:172px;
+    margin:0 auto 6px;
+  }
+  .donut-center{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .donut-center .amt{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:22px;
+    color:var(--accent-deep);
+  }
+  .donut-center .lbl{
+    font-size:10px; color:var(--muted); margin-top:2px;
+  }
+
+  .legend{
+    display:flex; flex-wrap:wrap; gap:6px;
+    justify-content:center;
+    margin-top:12px;
+    padding:0 4px;
+  }
+  .legend-chip{
+    display:flex; align-items:center; gap:5px;
+    background:rgba(255,255,255,.7);
+    border-radius:20px;
+    padding:5px 10px 5px 6px;
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+    border:2px solid transparent;
+  }
+  .legend-chip.active{
+    border-color:var(--ink);
+    background:#fff;
+  }
+  .legend-dot{width:9px; height:9px; border-radius:50%; flex:none;}
+  .legend-chip .amt{color:var(--muted); font-weight:500; margin-left:2px;}
+
+  .lb-body{padding:6px 18px 22px;}
+
+  .lb-section{
+    background:var(--card);
+    border-radius:18px;
+    padding:16px;
+    margin-bottom:14px;
+    box-shadow:0 2px 0 var(--line);
+  }
+  .lb-section-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    margin:0 0 12px;
+    display:flex; align-items:center; gap:6px;
+  }
+
+  .bar-chart{
+    display:flex; align-items:flex-end; gap:8px;
+    height:110px;
+    overflow-x:auto;
+    padding-bottom:2px;
+  }
+  .bar-col{
+    display:flex; flex-direction:column; align-items:center;
+    flex:none; width:30px;
+  }
+  .bar-amt{font-size:9px; color:var(--muted); margin-bottom:3px; white-space:nowrap;}
+  .bar-fill{
+    width:18px;
+    border-radius:8px 8px 4px 4px;
+    background:linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+    min-height:4px;
+  }
+  .bar-date{font-size:9px; color:var(--muted); margin-top:5px; white-space:nowrap;}
+
+  .lb-form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+  }
+  .lb-form label{
+    font-size:10px; color:var(--muted); font-weight:700; display:block; margin-bottom:4px;
+  }
+  .lb-form input, .lb-form select{
+    width:100%;
+    font-family:'Noto Sans TC', sans-serif;
+    font-size:14px;
+    padding:9px 10px;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    background:#FCFAF3;
+    color:var(--ink);
+  }
+  .lb-form input:focus, .lb-form select:focus{outline:2px solid var(--accent); border-color:var(--accent);}
+  .lb-form .full{grid-column:1 / -1;}
+  .cat-picker{
+    grid-column:1 / -1;
+    display:flex; flex-wrap:wrap; gap:6px;
+  }
+  .cat-pill{
+    border:none;
+    border-radius:20px;
+    padding:6px 12px;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    color:var(--ink);
+    opacity:.55;
+  }
+  .cat-pill.active{opacity:1; box-shadow:0 0 0 2px var(--ink) inset;}
+  .lb-add-btn{
+    grid-column:1 / -1;
+    background:linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+    color:#fff;
+    border:none;
+    padding:12px;
+    border-radius:14px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    margin-top:2px;
+  }
+  .lb-add-btn:active{filter:brightness(.95);}
+
+  .lb-empty{color:var(--muted); font-size:13px; text-align:center; padding:16px 0;}
+  .day-group{margin-bottom:10px;}
+  .day-head{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:11px; color:var(--muted); font-weight:700;
+    padding:2px 2px 6px;
+  }
+  .day-head b{color:var(--ink); font-family:'Baloo 2', sans-serif; font-size:13px;}
+  .entry-row{
+    display:flex; align-items:center; gap:10px;
+    padding:8px 10px;
+    background:#FCFAF3;
+    border-radius:14px;
+    margin-bottom:6px;
+  }
+  .entry-dot{width:10px; height:10px; border-radius:50%; flex:none;}
+  .entry-main{flex:1; min-width:0;}
+  .entry-item{font-size:13.5px; font-weight:700;}
+  .entry-meta{font-size:10.5px; color:var(--muted); margin-top:1px;}
+  .entry-amt{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--accent-deep);
+    white-space:nowrap;
+  }
+  .entry-del{
+    background:none; border:none; color:var(--muted); cursor:pointer;
+    font-size:15px; padding:2px 3px; line-height:1;
+  }
+  .entry-del:hover{color:var(--accent-deep);}
+
+  .pay-list{display:flex; flex-direction:column; gap:8px;}
+  .pay-row{display:flex; align-items:center; gap:8px;}
+  .pay-name{width:62px; font-size:12px; font-weight:700; flex:none;}
+  .pay-track{flex:1; height:12px; background:var(--line); border-radius:8px; overflow:hidden;}
+  .pay-fill{height:100%; border-radius:8px; background:linear-gradient(90deg, var(--accent) 0%, var(--accent-deep) 100%);}
+  .pay-amt{font-size:11px; color:var(--muted); width:64px; text-align:right; flex:none;}
+
+  @media (max-width:420px){
+    .donut-wrap{width:150px; height:150px;}
+  }
+</style>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script>
+  // Fallback storage shim so this works as a standalone app too (outside Claude artifacts)
+  if (!window.storage) {
+    window.storage = {
+      async get(key) {
+        const v = localStorage.getItem(key);
+        return v === null ? null : { key, value: v };
+      },
+      async set(key, value) {
+        localStorage.setItem(key, value);
+        return { key, value };
+      },
+      async delete(key) {
+        localStorage.removeItem(key);
+        return { key, deleted: true };
+      },
+      async list(prefix) {
+        const keys = Object.keys(localStorage).filter(k => !prefix || k.startsWith(prefix));
+        return { keys };
+      }
+    };
+  }
+</script>
+<script type="text/babel">
+const { useState, useEffect, useMemo } = React;
+
+const CATS = [
+  {name:"餐飲", color:"var(--c-food)", emoji:"🍙"},
+  {name:"醫療", color:"var(--c-med)", emoji:"💊"},
+  {name:"購物", color:"var(--c-shop)", emoji:"🛍️"},
+  {name:"訂閱", color:"var(--c-sub)", emoji:"📱"},
+  {name:"電話", color:"var(--c-phone)", emoji:"☎️"},
+  {name:"學貸", color:"var(--c-loan)", emoji:"🎓"},
+  {name:"其他", color:"var(--c-other)", emoji:"✨"},
+];
+const CAT_MAP = Object.fromEntries(CATS.map(c => [c.name, c]));
+const PAYMENTS = ["現金","刷卡","銀行","Line Pay"];
+
+const SEED = [
+["08/01","餐飲","買菜",918,"現金"],
+["08/01","餐飲","買水",56,"現金"],
+["08/02","其他","捐款",2000,"刷卡"],
+["08/03","訂閱","買課程",873,"刷卡"],
+["08/03","餐飲","鮮蝦餛飩湯",85,"現金"],
+["08/03","餐飲","生菜沙拉",60,"刷卡"],
+["08/04","訂閱","Higgsfied.Ai",1653,"刷卡"],
+["08/04","醫療","看中醫(現金)",40,"現金"],
+["08/04","醫療","看中醫(刷卡)",9570,"刷卡"],
+["08/04","醫療","中醫掛號",150,"現金"],
+["08/04","購物","民生用品",737,"刷卡"],
+["08/05","餐飲","全聯食材",477,"刷卡"],
+["08/06","訂閱","課程",323,"刷卡"],
+["08/07","其他","香港運費",900,"刷卡"],
+["08/07","訂閱","訂閱",290,"刷卡"],
+["08/08","餐飲","市場",530,"現金"],
+["08/08","購物","九乘九",335,"刷卡"],
+["08/08","購物","土王沙發",1043,"刷卡"],
+["08/08","餐飲","晚餐",215,"現金"],
+["08/09","餐飲","雞軟骨",80,"刷卡"],
+["08/09","餐飲","啤酒洋芋片",253,"刷卡"],
+["08/10","電話","電話費",1599,"銀行"],
+["08/10","學貸","學貸",2737,"銀行"],
+["08/10","餐飲","午餐",150,"現金"],
+["08/11","餐飲","麵包",170,"刷卡"],
+["08/11","醫療","看中醫",480,"現金"],
+["08/11","餐飲","水果",183,"現金"],
+["08/11","餐飲","晚餐",260,"現金"],
+["08/12","醫療","看眼科",250,"現金"],
+["08/13","訂閱","iCloud+",90,"銀行"],
+["08/16","餐飲","午餐",528,"Line Pay"],
+["08/16","餐飲","晚餐",394,"刷卡"],
+["08/17","購物","屈臣氏",817,"刷卡"],
+["08/18","醫療","中醫掛號",150,"現金"],
+["08/18","醫療","中醫藥",330,"現金"],
+["08/19","訂閱","Spotify",168,"銀行"],
+["08/19","餐飲","午餐",130,"刷卡"],
+["08/19","餐飲","午餐",85,"現金"],
+["08/19","餐飲","食材",709,"現金"],
+["08/19","餐飲","食材",294,"現金"],
+["08/19","餐飲","食材",447,"刷卡"],
+["08/19","餐飲","食材",200,"刷卡"],
+["08/20","訂閱","酷澎訂閱",59,"刷卡"],
+].map((r,i)=>({id:"seed-"+i, date:r[0], category:r[1], item:r[2], amount:r[3], payment:r[4]}));
+
+function Donut({ segments, total }){
+  const R = 70, STROKE = 22, C = 2 * Math.PI * R;
+  let offsetAcc = 0;
+  return (
+    <div className="donut-wrap">
+      <svg width="172" height="172" viewBox="0 0 172 172">
+        <circle cx="86" cy="86" r={R} fill="none" stroke="#F0E7D6" strokeWidth={STROKE} />
+        {segments.map((s, i) => {
+          const frac = total ? s.amount / total : 0;
+          const dash = frac * C;
+          const circle = (
+            <circle
+              key={s.name}
+              cx="86" cy="86" r={R} fill="none"
+              stroke={s.color}
+              strokeWidth={STROKE}
+              strokeDasharray={`${dash} ${C - dash}`}
+              strokeDashoffset={-offsetAcc}
+              strokeLinecap="butt"
+              transform="rotate(-90 86 86)"
+            />
+          );
+          offsetAcc += dash;
+          return circle;
+        })}
+      </svg>
+      <div className="donut-center">
+        <div className="amt">-{total.toLocaleString()}</div>
+        <div className="lbl">本月總支出</div>
+      </div>
+    </div>
+  );
+}
+
+function Ledger(){
+  const [entries, setEntries] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [form, setForm] = useState({date:"08/20", category:"餐飲", item:"", amount:"", payment:"現金"});
+  const [filterCat, setFilterCat] = useState(null);
+
+  useEffect(() => {
+    (async () => {
+      try{
+        const res = await window.storage.get("entries");
+        if(res && res.value){
+          setEntries(JSON.parse(res.value));
+        } else {
+          setEntries(SEED);
+          await window.storage.set("entries", JSON.stringify(SEED));
+        }
+      }catch(e){
+        setEntries(SEED);
+      }
+      setLoading(false);
+    })();
+  }, []);
+
+  async function persist(next){
+    setEntries(next);
+    try{ await window.storage.set("entries", JSON.stringify(next)); }catch(e){}
+  }
+
+  function addEntry(){
+    const amt = parseFloat(form.amount);
+    if(!form.item.trim() || !amt || amt <= 0 || !form.date.trim()) return;
+    const next = [...entries, {
+      id: "e-"+Date.now(),
+      date: form.date.trim(),
+      category: form.category,
+      item: form.item.trim(),
+      amount: Math.round(amt),
+      payment: form.payment
+    }];
+    persist(next);
+    setForm({...form, item:"", amount:""});
+  }
+
+  function removeEntry(id){
+    persist(entries.filter(e => e.id !== id));
+  }
+
+  const grouped = useMemo(() => {
+    if(!entries) return [];
+    const byDate = {};
+    entries.forEach(e => { (byDate[e.date] = byDate[e.date] || []).push(e); });
+    return Object.keys(byDate).sort().map(date => ({
+      date, items: byDate[date], total: byDate[date].reduce((s,e)=>s+e.amount,0)
+    }));
+  }, [entries]);
+
+  const filteredGroups = useMemo(() => {
+    if(!filterCat) return grouped;
+    return grouped
+      .map(g => ({...g, items: g.items.filter(e => e.category === filterCat)}))
+      .filter(g => g.items.length > 0)
+      .map(g => ({...g, total: g.items.reduce((s,e)=>s+e.amount,0)}));
+  }, [grouped, filterCat]);
+
+  const catTotals = useMemo(() => {
+    if(!entries) return [];
+    const m = {};
+    entries.forEach(e => { m[e.category] = (m[e.category]||0) + e.amount; });
+    return CATS.filter(c => m[c.name]).map(c => ({...c, amount: m[c.name]})).sort((a,b)=>b.amount-a.amount);
+  }, [entries]);
+
+  const payTotals = useMemo(() => {
+    if(!entries) return [];
+    const m = {};
+    entries.forEach(e => { m[e.payment] = (m[e.payment]||0) + e.amount; });
+    return Object.entries(m).sort((a,b)=>b[1]-a[1]);
+  }, [entries]);
+
+  const grandTotal = entries ? entries.reduce((s,e)=>s+e.amount,0) : 0;
+  const maxDayTotal = grouped.length ? Math.max(...grouped.map(g=>g.total)) : 1;
+  const maxPay = payTotals.length ? payTotals[0][1] : 1;
+
+  if(loading) return <div style={{padding:40,textAlign:"center",color:"#AFA48F"}}>載入中...</div>;
+
+  return (
+    <div>
+      <div className="lb-head">
+        <div className="lb-title">🐾 里森的記帳本</div>
+        <div className="lb-sub">RISSON'S LEDGER</div>
+        <Donut segments={catTotals} total={grandTotal} />
+        <div className="legend">
+          {catTotals.map(c => (
+            <div
+              className={"legend-chip" + (filterCat===c.name ? " active" : "")}
+              key={c.name}
+              onClick={()=>setFilterCat(filterCat===c.name ? null : c.name)}
+            >
+              <span className="legend-dot" style={{background:c.color}}></span>
+              {c.emoji} {c.name}
+              <span className="amt">-{c.amount.toLocaleString()}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="lb-body">
+
+        <div className="lb-section">
+          <div className="lb-section-title">📊 每日花費</div>
+          <div className="bar-chart">
+            {grouped.map(g => (
+              <div className="bar-col" key={g.date}>
+                <div className="bar-amt">{g.total >= 1000 ? Math.round(g.total/1000)+"k" : g.total}</div>
+                <div className="bar-fill" style={{height: Math.max(4, (g.total / maxDayTotal) * 78) + "px"}}></div>
+                <div className="bar-date">{g.date.slice(3)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="lb-section">
+          <div className="lb-section-title">💳 付款方式</div>
+          <div className="pay-list">
+            {payTotals.map(([pay,amt]) => (
+              <div className="pay-row" key={pay}>
+                <div className="pay-name">{pay}</div>
+                <div className="pay-track"><div className="pay-fill" style={{width:(amt/maxPay*100)+"%"}}></div></div>
+                <div className="pay-amt">-{amt.toLocaleString()}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="lb-section">
+          <div className="lb-section-title">✏️ 新增一筆</div>
+          <div className="lb-form">
+            <div>
+              <label>日期</label>
+              <input value={form.date} onChange={e=>setForm({...form,date:e.target.value})} placeholder="08/20" />
+            </div>
+            <div>
+              <label>金額 (NT$)</label>
+              <input type="number" value={form.amount} onChange={e=>setForm({...form,amount:e.target.value})} placeholder="0" />
+            </div>
+            <div className="full">
+              <label>項目</label>
+              <input value={form.item} onChange={e=>setForm({...form,item:e.target.value})} placeholder="例如：午餐" />
+            </div>
+            <div className="full">
+              <label>分類</label>
+              <div className="cat-picker">
+                {CATS.map(c => (
+                  <button
+                    key={c.name}
+                    className={"cat-pill" + (form.category===c.name ? " active" : "")}
+                    style={{background:c.color}}
+                    onClick={()=>setForm({...form, category:c.name})}
+                    type="button"
+                  >{c.emoji} {c.name}</button>
+                ))}
+              </div>
+            </div>
+            <div className="full">
+              <label>付款方式</label>
+              <select value={form.payment} onChange={e=>setForm({...form,payment:e.target.value})}>
+                {PAYMENTS.map(p=><option key={p} value={p}>{p}</option>)}
+              </select>
+            </div>
+            <button className="lb-add-btn" onClick={addEntry}>＋ 記一筆</button>
+          </div>
+        </div>
+
+        <div className="lb-section">
+          <div className="lb-section-title" style={{justifyContent:"space-between"}}>
+            <span>📒 {filterCat ? `${CAT_MAP[filterCat].emoji} ${filterCat} 明細` : "明細"}</span>
+            {filterCat && (
+              <button
+                onClick={()=>setFilterCat(null)}
+                style={{border:"none", background:"var(--line)", borderRadius:20, padding:"4px 10px", fontSize:11, fontWeight:700, color:"var(--ink)", cursor:"pointer"}}
+              >顯示全部 ✕</button>
+            )}
+          </div>
+          {filteredGroups.length === 0 && <div className="lb-empty">這個分類還沒有紀錄</div>}
+          {[...filteredGroups].reverse().map(g => (
+            <div className="day-group" key={g.date}>
+              <div className="day-head">
+                <b>{g.date}</b>
+                <span>-{g.total.toLocaleString()}</span>
+              </div>
+              {g.items.map(e => {
+                const c = CAT_MAP[e.category] || {color:"var(--c-other)", emoji:"✨"};
+                return (
+                  <div className="entry-row" key={e.id}>
+                    <span className="entry-dot" style={{background:c.color}}></span>
+                    <div className="entry-main">
+                      <div className="entry-item">{c.emoji} {e.item}</div>
+                      <div className="entry-meta">{e.category} · {e.payment}</div>
+                    </div>
+                    <div className="entry-amt">-{e.amount.toLocaleString()}</div>
+                    <button className="entry-del" onClick={()=>removeEntry(e.id)}>✕</button>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('app')).render(<Ledger />);
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+    });
+  }
+</script>
+</body>
+</html>
