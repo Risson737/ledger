@@ -28,6 +28,8 @@
     --line:#F0E7D6;
     --accent:#FF8FA8;
     --accent-deep:#F4678E;
+    --income:#4CAF7D;
+    --income-deep:#3B8C63;
 
     --c-food:#F7B8C6;
     --c-med:#A6CBEE;
@@ -48,7 +50,7 @@
   }
 
   .lb-head{
-    padding:22px 20px 26px;
+    padding:18px 20px 26px;
     text-align:center;
     position:relative;
     background:
@@ -65,8 +67,35 @@
     display:flex; align-items:center; justify-content:center; gap:7px;
   }
   .lb-sub{
-    font-size:11px; color:var(--muted); letter-spacing:1px; margin:0 0 14px;
+    font-size:11px; color:var(--muted); letter-spacing:1px; margin:0 0 12px;
   }
+
+  .month-nav{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    margin-bottom:14px;
+  }
+  .month-nav button{
+    border:none; background:rgba(255,255,255,.7); width:30px; height:30px;
+    border-radius:50%; font-size:15px; font-weight:800; color:var(--ink); cursor:pointer;
+  }
+  .month-nav button:active{background:#fff;}
+  .month-label{
+    font-family:'Baloo 2', sans-serif; font-weight:800; font-size:15px; min-width:110px;
+  }
+
+  .balance-row{
+    display:flex; justify-content:center; gap:10px;
+    margin-bottom:14px; flex-wrap:wrap;
+  }
+  .balance-chip{
+    background:rgba(255,255,255,.75);
+    border-radius:14px;
+    padding:6px 12px;
+    text-align:center;
+    min-width:78px;
+  }
+  .balance-chip .bl{font-size:9.5px; color:var(--muted); font-weight:700;}
+  .balance-chip .bv{font-family:'Baloo 2', sans-serif; font-weight:800; font-size:14px;}
 
   .donut-wrap{
     position:relative;
@@ -146,6 +175,26 @@
   }
   .bar-date{font-size:9px; color:var(--muted); margin-top:5px; white-space:nowrap;}
 
+  .type-toggle{
+    grid-column:1 / -1;
+    display:flex; gap:8px; margin-bottom:2px;
+  }
+  .type-pill{
+    flex:1;
+    border:none;
+    border-radius:12px;
+    padding:9px;
+    font-family:'Noto Sans TC', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+    background:#FCFAF3;
+    border:1.5px solid var(--line);
+    color:var(--muted);
+  }
+  .type-pill.active.expense{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .type-pill.active.income{background:var(--income); border-color:var(--income); color:#fff;}
+
   .lb-form{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -194,7 +243,18 @@
     cursor:pointer;
     margin-top:2px;
   }
+  .lb-add-btn.income-mode{background:linear-gradient(135deg, var(--income) 0%, var(--income-deep) 100%);}
   .lb-add-btn:active{filter:brightness(.95);}
+  .lb-cancel-btn{
+    grid-column:1 / -1;
+    background:none;
+    border:none;
+    color:var(--muted);
+    font-size:12px;
+    font-weight:700;
+    padding:6px;
+    cursor:pointer;
+  }
 
   .lb-empty{color:var(--muted); font-size:13px; text-align:center; padding:16px 0;}
   .day-group{margin-bottom:10px;}
@@ -210,7 +270,9 @@
     background:#FCFAF3;
     border-radius:14px;
     margin-bottom:6px;
+    cursor:pointer;
   }
+  .entry-row:active{background:#F5F1E4;}
   .entry-dot{width:10px; height:10px; border-radius:50%; flex:none;}
   .entry-main{flex:1; min-width:0;}
   .entry-item{font-size:13.5px; font-weight:700;}
@@ -222,6 +284,7 @@
     color:var(--accent-deep);
     white-space:nowrap;
   }
+  .entry-amt.income{color:var(--income-deep);}
   .entry-del{
     background:none; border:none; color:var(--muted); cursor:pointer;
     font-size:15px; padding:2px 3px; line-height:1;
@@ -235,6 +298,66 @@
   .pay-fill{height:100%; border-radius:8px; background:linear-gradient(90deg, var(--accent) 0%, var(--accent-deep) 100%);}
   .pay-amt{font-size:11px; color:var(--muted); width:64px; text-align:right; flex:none;}
 
+  .cat-manage-tabs{display:flex; gap:8px; margin-bottom:10px;}
+  .cat-manage-tab{
+    border:1.5px solid var(--line); background:#FCFAF3; border-radius:10px;
+    padding:6px 12px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer;
+  }
+  .cat-manage-tab.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .cat-manage-list{display:flex; flex-direction:column; gap:6px; margin-bottom:10px;}
+  .cat-manage-row{
+    display:flex; align-items:center; gap:8px;
+    background:#FCFAF3; border-radius:12px; padding:7px 10px;
+  }
+  .cat-manage-row .cm-swatch{width:16px; height:16px; border-radius:50%; flex:none; border:none; padding:0;}
+  .cat-manage-row .cm-name{flex:1; font-size:13px; font-weight:700;}
+  .cat-manage-row .cm-del{background:none; border:none; color:var(--muted); font-size:14px; cursor:pointer;}
+  .cat-add-row{display:flex; gap:6px; align-items:center;}
+  .cat-add-row input[type=text]{
+    flex:1; font-size:13px; padding:8px 9px; border:1.5px solid var(--line); border-radius:10px; background:#FCFAF3; color:var(--ink);
+  }
+  .cat-add-row input.emoji-input{width:44px; flex:none; text-align:center;}
+  .cat-add-row input[type=color]{width:32px; height:32px; border:none; padding:0; border-radius:8px; flex:none; background:none;}
+  .cat-add-btn{
+    border:none; background:var(--ink); color:#fff; border-radius:10px; padding:8px 12px;
+    font-size:12px; font-weight:700; cursor:pointer; flex:none;
+  }
+
+  .backup-row{display:flex; gap:8px;}
+  .backup-btn{
+    flex:1; border:none; border-radius:12px; padding:10px; font-size:13px; font-weight:700;
+    cursor:pointer; background:#FCFAF3; border:1.5px solid var(--line); color:var(--ink);
+  }
+  .backup-btn:active{background:#F5F1E4;}
+
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(58,50,38,.55);
+    display:flex; align-items:center; justify-content:center; z-index:50; padding:20px;
+  }
+  .modal-box{
+    background:var(--card); border-radius:20px; padding:18px;
+    width:100%; max-width:420px; max-height:80vh; display:flex; flex-direction:column; gap:10px;
+  }
+  .modal-title{font-family:'Baloo 2', sans-serif; font-weight:800; font-size:15px;}
+  .modal-textarea{
+    width:100%; min-height:180px; font-size:11px; font-family:monospace;
+    border:1.5px solid var(--line); border-radius:12px; padding:10px; background:#FCFAF3; color:var(--ink);
+    resize:vertical;
+  }
+  .modal-hint{font-size:11px; color:var(--muted); line-height:1.5;}
+  .modal-actions{display:flex; gap:8px;}
+  .modal-actions button{
+    flex:1; border:none; border-radius:12px; padding:10px; font-size:13px; font-weight:700; cursor:pointer;
+  }
+  .modal-btn-primary{background:linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%); color:#fff;}
+  .modal-btn-secondary{background:#FCFAF3; border:1.5px solid var(--line) !important; color:var(--ink);}
+  .modal-error{color:var(--accent-deep); font-size:11.5px; font-weight:700;}
+
+  .section-toggle{
+    display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+  }
+  .section-toggle .chev{font-size:12px; color:var(--muted);}
+
   @media (max-width:420px){
     .donut-wrap{width:150px; height:150px;}
   }
@@ -244,7 +367,6 @@
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <script>
-  // Fallback storage shim so this works as a standalone app too (outside Claude artifacts)
   if (!window.storage) {
     window.storage = {
       async get(key) {
@@ -269,63 +391,143 @@
 <script type="text/babel">
 const { useState, useEffect, useMemo } = React;
 
-const CATS = [
-  {name:"餐飲", color:"var(--c-food)", emoji:"🍙"},
-  {name:"醫療", color:"var(--c-med)", emoji:"💊"},
-  {name:"購物", color:"var(--c-shop)", emoji:"🛍️"},
-  {name:"訂閱", color:"var(--c-sub)", emoji:"📱"},
-  {name:"電話", color:"var(--c-phone)", emoji:"☎️"},
-  {name:"學貸", color:"var(--c-loan)", emoji:"🎓"},
-  {name:"其他", color:"var(--c-other)", emoji:"✨"},
-];
-const CAT_MAP = Object.fromEntries(CATS.map(c => [c.name, c]));
+const DEFAULT_CATS = {
+  expense: [
+    {name:"餐飲", color:"#F7B8C6", emoji:"🍙"},
+    {name:"醫療", color:"#A6CBEE", emoji:"💊"},
+    {name:"購物", color:"#F7D989", emoji:"🛍️"},
+    {name:"訂閱", color:"#B7DFBB", emoji:"📱"},
+    {name:"電話", color:"#CDB3E6", emoji:"☎️"},
+    {name:"學貸", color:"#F5BE97", emoji:"🎓"},
+    {name:"其他", color:"#9FE0D4", emoji:"✨"},
+  ],
+  income: [
+    {name:"薪水", color:"#8ED9B0", emoji:"💰"},
+    {name:"接案", color:"#8FC1E8", emoji:"🧾"},
+    {name:"獎金", color:"#F2A6C6", emoji:"🎁"},
+    {name:"其他收入", color:"#E3D08A", emoji:"➕"},
+  ]
+};
 const PAYMENTS = ["現金","刷卡","銀行","Line Pay"];
 
-const SEED = [
-["08/01","餐飲","買菜",918,"現金"],
-["08/01","餐飲","買水",56,"現金"],
-["08/02","其他","捐款",2000,"刷卡"],
-["08/03","訂閱","買課程",873,"刷卡"],
-["08/03","餐飲","鮮蝦餛飩湯",85,"現金"],
-["08/03","餐飲","生菜沙拉",60,"刷卡"],
-["08/04","訂閱","Higgsfied.Ai",1653,"刷卡"],
-["08/04","醫療","看中醫(現金)",40,"現金"],
-["08/04","醫療","看中醫(刷卡)",9570,"刷卡"],
-["08/04","醫療","中醫掛號",150,"現金"],
-["08/04","購物","民生用品",737,"刷卡"],
-["08/05","餐飲","全聯食材",477,"刷卡"],
-["08/06","訂閱","課程",323,"刷卡"],
-["08/07","其他","香港運費",900,"刷卡"],
-["08/07","訂閱","訂閱",290,"刷卡"],
-["08/08","餐飲","市場",530,"現金"],
-["08/08","購物","九乘九",335,"刷卡"],
-["08/08","購物","土王沙發",1043,"刷卡"],
-["08/08","餐飲","晚餐",215,"現金"],
-["08/09","餐飲","雞軟骨",80,"刷卡"],
-["08/09","餐飲","啤酒洋芋片",253,"刷卡"],
-["08/10","電話","電話費",1599,"銀行"],
-["08/10","學貸","學貸",2737,"銀行"],
-["08/10","餐飲","午餐",150,"現金"],
-["08/11","餐飲","麵包",170,"刷卡"],
-["08/11","醫療","看中醫",480,"現金"],
-["08/11","餐飲","水果",183,"現金"],
-["08/11","餐飲","晚餐",260,"現金"],
-["08/12","醫療","看眼科",250,"現金"],
-["08/13","訂閱","iCloud+",90,"銀行"],
-["08/16","餐飲","午餐",528,"Line Pay"],
-["08/16","餐飲","晚餐",394,"刷卡"],
-["08/17","購物","屈臣氏",817,"刷卡"],
-["08/18","醫療","中醫掛號",150,"現金"],
-["08/18","醫療","中醫藥",330,"現金"],
-["08/19","訂閱","Spotify",168,"銀行"],
-["08/19","餐飲","午餐",130,"刷卡"],
-["08/19","餐飲","午餐",85,"現金"],
-["08/19","餐飲","食材",709,"現金"],
-["08/19","餐飲","食材",294,"現金"],
-["08/19","餐飲","食材",447,"刷卡"],
-["08/19","餐飲","食材",200,"刷卡"],
-["08/20","訂閱","酷澎訂閱",59,"刷卡"],
-].map((r,i)=>({id:"seed-"+i, date:r[0], category:r[1], item:r[2], amount:r[3], payment:r[4]}));
+// 8月既有紀錄的種子資料(供全新裝置/清除資料時使用；同裝置會直接從舊版 localStorage 遷移實際資料)
+const SEED_AUGUST = [
+["2026-08-01","expense","餐飲","買菜",918,"現金"],
+["2026-08-01","expense","餐飲","買水",56,"現金"],
+["2026-08-02","expense","其他","捐款",2000,"刷卡"],
+["2026-08-03","expense","訂閱","買課程",873,"刷卡"],
+["2026-08-03","expense","餐飲","鮮蝦餛飩湯",85,"現金"],
+["2026-08-03","expense","餐飲","生菜沙拉",60,"刷卡"],
+["2026-08-04","expense","訂閱","Higgsfied.Ai",1653,"刷卡"],
+["2026-08-04","expense","醫療","看中醫(現金)",40,"現金"],
+["2026-08-04","expense","醫療","看中醫(刷卡)",9570,"刷卡"],
+["2026-08-04","expense","醫療","中醫掛號",150,"現金"],
+["2026-08-04","expense","購物","民生用品",737,"刷卡"],
+["2026-08-05","expense","餐飲","全聯食材",477,"刷卡"],
+["2026-08-06","expense","訂閱","課程",323,"刷卡"],
+["2026-08-07","expense","其他","香港運費",900,"刷卡"],
+["2026-08-07","expense","訂閱","訂閱",290,"刷卡"],
+["2026-08-08","expense","餐飲","市場",530,"現金"],
+["2026-08-08","expense","購物","九乘九",335,"刷卡"],
+["2026-08-08","expense","購物","土王沙發",1043,"刷卡"],
+["2026-08-08","expense","餐飲","晚餐",215,"現金"],
+["2026-08-09","expense","餐飲","雞軟骨",80,"刷卡"],
+["2026-08-09","expense","餐飲","啤酒洋芋片",253,"刷卡"],
+["2026-08-10","expense","電話","電話費",1599,"銀行"],
+["2026-08-10","expense","學貸","學貸",2737,"銀行"],
+["2026-08-10","expense","餐飲","午餐",150,"現金"],
+["2026-08-11","expense","餐飲","麵包",170,"刷卡"],
+["2026-08-11","expense","醫療","看中醫",480,"現金"],
+["2026-08-11","expense","餐飲","水果",183,"現金"],
+["2026-08-11","expense","餐飲","晚餐",260,"現金"],
+["2026-08-12","expense","醫療","看眼科",250,"現金"],
+["2026-08-13","expense","訂閱","iCloud+",90,"銀行"],
+["2026-08-16","expense","餐飲","午餐",528,"Line Pay"],
+["2026-08-16","expense","餐飲","晚餐",394,"刷卡"],
+["2026-08-17","expense","購物","屈臣氏",817,"刷卡"],
+["2026-08-18","expense","醫療","中醫掛號",150,"現金"],
+["2026-08-18","expense","醫療","中醫藥",330,"現金"],
+["2026-08-19","expense","訂閱","Spotify",168,"銀行"],
+["2026-08-19","expense","餐飲","午餐",130,"刷卡"],
+["2026-08-19","expense","餐飲","午餐",85,"現金"],
+["2026-08-19","expense","餐飲","食材",709,"現金"],
+["2026-08-19","expense","餐飲","食材",294,"現金"],
+["2026-08-19","expense","餐飲","食材",447,"刷卡"],
+["2026-08-19","expense","餐飲","食材",200,"刷卡"],
+["2026-08-20","expense","訂閱","酷澎訂閱",59,"刷卡"],
+["2026-08-20","expense","醫療","眼科",250,"現金"],
+["2026-08-20","expense","餐飲","晚餐鐵板燒鮭魚",160,"現金"],
+["2026-08-21","expense","餐飲","全聯食材",382,"刷卡"],
+["2026-08-22","expense","餐飲","北風社 太妃糖牛奶",170,"Line Pay"],
+["2026-08-22","expense","餐飲","人从众 雞腿排",250,"現金"],
+["2026-08-23","expense","餐飲","啤酒",218,"刷卡"],
+["2026-08-23","expense","餐飲","水",29,"刷卡"],
+["2026-08-24","expense","餐飲","早餐蔥蛋餅",125,"刷卡"],
+["2026-08-24","expense","餐飲","四年九個月 gonna eat",1325,"刷卡"],
+["2026-08-25","expense","醫療","中醫掛號",150,"現金"],
+["2026-08-25","expense","醫療","中醫藥",730,"現金"],
+["2026-08-25","expense","餐飲","午餐鹽水雞",110,"Line Pay"],
+["2026-08-25","expense","餐飲","蘋果",140,"現金"],
+["2026-08-26","expense","餐飲","全聯食材",766,"刷卡"],
+["2026-08-26","expense","餐飲","小七健康餐",99,"刷卡"],
+["2026-08-26","expense","訂閱","訂閱gmail 100G",60,"銀行"],
+["2026-08-27","expense","購物","鏡頭夾",324,"銀行"],
+["2026-08-28","expense","餐飲","學校咖啡廳",500,"刷卡"],
+["2026-08-28","expense","購物","襪子",190,"Line Pay"],
+["2026-08-30","expense","其他","孝親費",3000,"現金"],
+["2026-08-31","expense","餐飲","梁記",369,"現金"],
+].map((r,i)=>({id:"seed-"+i, date:r[0], type:r[1], category:r[2], item:r[3], amount:r[4], payment:r[5]}));
+
+function pad2(n){ return String(n).padStart(2,"0"); }
+function todayISO(){
+  const d = new Date();
+  return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+}
+function monthLabel(y,m){ return `${y}年${m}月`; }
+
+async function loadInitialState(){
+  let entries = null, categories = null;
+
+  const newEntriesRes = await window.storage.get("ledger_entries_v2");
+  if(newEntriesRes && newEntriesRes.value){
+    try{ entries = JSON.parse(newEntriesRes.value); }catch(e){ entries = null; }
+  }
+
+  if(!entries){
+    // 嘗試從舊版(MM/DD、無 type)資料遷移
+    const oldRes = await window.storage.get("entries");
+    if(oldRes && oldRes.value){
+      try{
+        const old = JSON.parse(oldRes.value);
+        entries = old.map(e => {
+          const parts = String(e.date).split("/");
+          const mm = pad2(parts[0]||"01"), dd = pad2(parts[1]||"01");
+          return {
+            id: e.id,
+            date: `2026-${mm}-${dd}`,
+            type: "expense",
+            category: e.category,
+            item: e.item,
+            amount: e.amount,
+            payment: e.payment,
+          };
+        });
+      }catch(e){ entries = null; }
+    }
+  }
+
+  if(!entries){
+    entries = SEED_AUGUST;
+  }
+
+  const catRes = await window.storage.get("ledger_categories_v2");
+  if(catRes && catRes.value){
+    try{ categories = JSON.parse(catRes.value); }catch(e){ categories = null; }
+  }
+  if(!categories) categories = DEFAULT_CATS;
+
+  return { entries, categories };
+}
 
 function Donut({ segments, total }){
   const R = 70, STROKE = 22, C = 2 * Math.PI * R;
@@ -355,102 +557,277 @@ function Donut({ segments, total }){
       </svg>
       <div className="donut-center">
         <div className="amt">-{total.toLocaleString()}</div>
-        <div className="lbl">本月總支出</div>
+        <div className="lbl">本月支出</div>
       </div>
     </div>
   );
 }
 
+function emptyForm(type, cats){
+  return {
+    date: todayISO(),
+    type: type || "expense",
+    category: (cats[type||"expense"][0] || {}).name || "",
+    item: "",
+    amount: "",
+    payment: "現金",
+  };
+}
+
 function Ledger(){
   const [entries, setEntries] = useState(null);
+  const [categories, setCategories] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [form, setForm] = useState({date:"08/20", category:"餐飲", item:"", amount:"", payment:"現金"});
+  const [form, setForm] = useState(null);
+  const [editingId, setEditingId] = useState(null);
   const [filterCat, setFilterCat] = useState(null);
+  const [ym, setYm] = useState(() => {
+    const d = new Date();
+    return { y: d.getFullYear(), m: d.getMonth()+1 };
+  });
+  const [showExport, setShowExport] = useState(false);
+  const [showImport, setShowImport] = useState(false);
+  const [importText, setImportText] = useState("");
+  const [importError, setImportError] = useState("");
+  const [showCatManage, setShowCatManage] = useState(false);
+  const [catManageType, setCatManageType] = useState("expense");
+  const [newCat, setNewCat] = useState({emoji:"", name:"", color:"#F7B8C6"});
+  const [copyMsg, setCopyMsg] = useState("");
 
   useEffect(() => {
     (async () => {
-      try{
-        const res = await window.storage.get("entries");
-        if(res && res.value){
-          setEntries(JSON.parse(res.value));
-        } else {
-          setEntries(SEED);
-          await window.storage.set("entries", JSON.stringify(SEED));
-        }
-      }catch(e){
-        setEntries(SEED);
-      }
+      const { entries, categories } = await loadInitialState();
+      setEntries(entries);
+      setCategories(categories);
+      setForm(emptyForm("expense", categories));
+      await window.storage.set("ledger_entries_v2", JSON.stringify(entries));
+      await window.storage.set("ledger_categories_v2", JSON.stringify(categories));
       setLoading(false);
     })();
   }, []);
 
-  async function persist(next){
+  async function persistEntries(next){
     setEntries(next);
-    try{ await window.storage.set("entries", JSON.stringify(next)); }catch(e){}
+    try{ await window.storage.set("ledger_entries_v2", JSON.stringify(next)); }catch(e){}
+  }
+  async function persistCategories(next){
+    setCategories(next);
+    try{ await window.storage.set("ledger_categories_v2", JSON.stringify(next)); }catch(e){}
   }
 
-  function addEntry(){
+  const CAT_MAP = useMemo(() => {
+    if(!categories) return {};
+    const m = {};
+    [...categories.expense, ...categories.income].forEach(c => { m[c.name] = c; });
+    return m;
+  }, [categories]);
+
+  function submitForm(){
     const amt = parseFloat(form.amount);
-    if(!form.item.trim() || !amt || amt <= 0 || !form.date.trim()) return;
-    const next = [...entries, {
-      id: "e-"+Date.now(),
-      date: form.date.trim(),
-      category: form.category,
-      item: form.item.trim(),
-      amount: Math.round(amt),
-      payment: form.payment
-    }];
-    persist(next);
-    setForm({...form, item:"", amount:""});
+    if(!form.item.trim() || !amt || amt <= 0 || !form.date) return;
+    if(editingId){
+      const next = entries.map(e => e.id === editingId ? {
+        ...e,
+        date: form.date,
+        type: form.type,
+        category: form.category,
+        item: form.item.trim(),
+        amount: Math.round(amt),
+        payment: form.payment,
+      } : e);
+      persistEntries(next);
+      setEditingId(null);
+    } else {
+      const next = [...entries, {
+        id: "e-"+Date.now(),
+        date: form.date,
+        type: form.type,
+        category: form.category,
+        item: form.item.trim(),
+        amount: Math.round(amt),
+        payment: form.payment,
+      }];
+      persistEntries(next);
+    }
+    setForm({...emptyForm(form.type, categories), date: form.date});
+  }
+
+  function startEdit(e){
+    setEditingId(e.id);
+    setForm({ date: e.date, type: e.type, category: e.category, item: e.item, amount: String(e.amount), payment: e.payment });
+  }
+  function cancelEdit(){
+    setEditingId(null);
+    setForm(emptyForm("expense", categories));
   }
 
   function removeEntry(id){
-    persist(entries.filter(e => e.id !== id));
+    if(!window.confirm("確定要刪除這一筆嗎?")) return;
+    persistEntries(entries.filter(e => e.id !== id));
+    if(editingId === id) cancelEdit();
   }
 
-  const grouped = useMemo(() => {
+  function setType(t){
+    setForm(f => ({...f, type: t, category: (categories[t][0]||{}).name || ""}));
+  }
+
+  const monthEntries = useMemo(() => {
     if(!entries) return [];
+    const key = `${ym.y}-${pad2(ym.m)}`;
+    return entries.filter(e => e.date.startsWith(key));
+  }, [entries, ym]);
+
+  const grouped = useMemo(() => {
     const byDate = {};
-    entries.forEach(e => { (byDate[e.date] = byDate[e.date] || []).push(e); });
-    return Object.keys(byDate).sort().map(date => ({
-      date, items: byDate[date], total: byDate[date].reduce((s,e)=>s+e.amount,0)
-    }));
-  }, [entries]);
+    monthEntries.forEach(e => { (byDate[e.date] = byDate[e.date] || []).push(e); });
+    return Object.keys(byDate).sort().map(date => {
+      const items = byDate[date];
+      const expenseTotal = items.filter(e=>e.type==="expense").reduce((s,e)=>s+e.amount,0);
+      const incomeTotal = items.filter(e=>e.type==="income").reduce((s,e)=>s+e.amount,0);
+      return { date, items, total: expenseTotal, net: incomeTotal - expenseTotal };
+    });
+  }, [monthEntries]);
+
+  const expenseDayGroups = useMemo(() => grouped.filter(g => g.total > 0), [grouped]);
 
   const filteredGroups = useMemo(() => {
-    if(!filterCat) return grouped;
-    return grouped
-      .map(g => ({...g, items: g.items.filter(e => e.category === filterCat)}))
-      .filter(g => g.items.length > 0)
-      .map(g => ({...g, total: g.items.reduce((s,e)=>s+e.amount,0)}));
+    const base = [...grouped].reverse();
+    if(!filterCat) return base;
+    return base
+      .map(g => {
+        const items = g.items.filter(e => e.category === filterCat);
+        return {...g, items, net: -items.reduce((s,e)=>s+e.amount,0)};
+      })
+      .filter(g => g.items.length > 0);
   }, [grouped, filterCat]);
 
   const catTotals = useMemo(() => {
-    if(!entries) return [];
+    if(!categories) return [];
     const m = {};
-    entries.forEach(e => { m[e.category] = (m[e.category]||0) + e.amount; });
-    return CATS.filter(c => m[c.name]).map(c => ({...c, amount: m[c.name]})).sort((a,b)=>b.amount-a.amount);
-  }, [entries]);
+    monthEntries.filter(e=>e.type==="expense").forEach(e => { m[e.category] = (m[e.category]||0) + e.amount; });
+    return categories.expense.filter(c => m[c.name]).map(c => ({...c, amount: m[c.name]})).sort((a,b)=>b.amount-a.amount);
+  }, [monthEntries, categories]);
 
   const payTotals = useMemo(() => {
-    if(!entries) return [];
     const m = {};
-    entries.forEach(e => { m[e.payment] = (m[e.payment]||0) + e.amount; });
+    monthEntries.filter(e=>e.type==="expense").forEach(e => { m[e.payment] = (m[e.payment]||0) + e.amount; });
     return Object.entries(m).sort((a,b)=>b[1]-a[1]);
-  }, [entries]);
+  }, [monthEntries]);
 
-  const grandTotal = entries ? entries.reduce((s,e)=>s+e.amount,0) : 0;
-  const maxDayTotal = grouped.length ? Math.max(...grouped.map(g=>g.total)) : 1;
+  const totalExpense = monthEntries.filter(e=>e.type==="expense").reduce((s,e)=>s+e.amount,0);
+  const totalIncome = monthEntries.filter(e=>e.type==="income").reduce((s,e)=>s+e.amount,0);
+  const net = totalIncome - totalExpense;
+  const maxDayTotal = expenseDayGroups.length ? Math.max(...expenseDayGroups.map(g=>g.total), 1) : 1;
   const maxPay = payTotals.length ? payTotals[0][1] : 1;
 
-  if(loading) return <div style={{padding:40,textAlign:"center",color:"#AFA48F"}}>載入中...</div>;
+  function addCategory(){
+    const name = newCat.name.trim();
+    if(!name) return;
+    if(categories[catManageType].some(c=>c.name===name)){
+      alert("這個分類名稱已經存在了");
+      return;
+    }
+    const next = {...categories, [catManageType]: [...categories[catManageType], {name, emoji: newCat.emoji.trim()||"🏷️", color:newCat.color}]};
+    persistCategories(next);
+    setNewCat({emoji:"", name:"", color:"#F7B8C6"});
+  }
+  function deleteCategory(type, name){
+    if(entries.some(e=>e.category===name && e.type===type)){
+      alert("這個分類還有紀錄在使用,請先修改那些紀錄的分類再刪除");
+      return;
+    }
+    if(!window.confirm(`確定要刪除分類「${name}」嗎?`)) return;
+    persistCategories({...categories, [type]: categories[type].filter(c=>c.name!==name)});
+  }
+
+  function doExport(){
+    setShowExport(true);
+    setCopyMsg("");
+  }
+  function exportPayload(){
+    return JSON.stringify({ entries, categories, exportedAt: new Date().toISOString() }, null, 2);
+  }
+  async function copyExport(){
+    const text = exportPayload();
+    try{
+      await navigator.clipboard.writeText(text);
+      setCopyMsg("已複製!貼到 Notes / LINE 傳給自己備份即可");
+    }catch(e){
+      setCopyMsg("自動複製失敗,請手動全選文字框內容後複製");
+    }
+  }
+  function downloadExport(){
+    try{
+      const blob = new Blob([exportPayload()], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ledger-backup-${todayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }catch(e){}
+  }
+
+  function doImport(){
+    setImportError("");
+    let parsed;
+    try{
+      parsed = JSON.parse(importText);
+    }catch(e){
+      setImportError("這不是合法的 JSON 格式,請確認貼上完整內容");
+      return;
+    }
+    let incomingEntries = Array.isArray(parsed) ? parsed : parsed.entries;
+    if(!Array.isArray(incomingEntries)){
+      setImportError("找不到紀錄資料(entries 陣列)");
+      return;
+    }
+    const byId = {};
+    entries.forEach(e => byId[e.id] = e);
+    incomingEntries.forEach(e => byId[e.id] = e);
+    const merged = Object.values(byId);
+    persistEntries(merged);
+    if(parsed.categories && parsed.categories.expense && parsed.categories.income){
+      persistCategories(parsed.categories);
+    }
+    setShowImport(false);
+    setImportText("");
+  }
+
+  if(loading || !form) return <div style={{padding:40,textAlign:"center",color:"#AFA48F"}}>載入中...</div>;
+
+  const currentCats = categories[form.type] || [];
 
   return (
     <div>
       <div className="lb-head">
         <div className="lb-title">🐾 里森的記帳本</div>
         <div className="lb-sub">RISSON'S LEDGER</div>
-        <Donut segments={catTotals} total={grandTotal} />
+
+        <div className="month-nav">
+          <button onClick={()=>setYm(({y,m}) => m===1 ? {y:y-1,m:12} : {y,m:m-1})}>‹</button>
+          <div className="month-label">{monthLabel(ym.y, ym.m)}</div>
+          <button onClick={()=>setYm(({y,m}) => m===12 ? {y:y+1,m:1} : {y,m:m+1})}>›</button>
+        </div>
+
+        <div className="balance-row">
+          <div className="balance-chip">
+            <div className="bl">收入</div>
+            <div className="bv" style={{color:"var(--income-deep)"}}>+{totalIncome.toLocaleString()}</div>
+          </div>
+          <div className="balance-chip">
+            <div className="bl">支出</div>
+            <div className="bv" style={{color:"var(--accent-deep)"}}>-{totalExpense.toLocaleString()}</div>
+          </div>
+          <div className="balance-chip">
+            <div className="bl">結餘</div>
+            <div className="bv" style={{color: net>=0 ? "var(--income-deep)" : "var(--accent-deep)"}}>{net>=0?"+":""}{net.toLocaleString()}</div>
+          </div>
+        </div>
+
+        <Donut segments={catTotals} total={totalExpense} />
         <div className="legend">
           {catTotals.map(c => (
             <div
@@ -470,12 +847,13 @@ function Ledger(){
 
         <div className="lb-section">
           <div className="lb-section-title">📊 每日花費</div>
+          {expenseDayGroups.length === 0 && <div className="lb-empty">這個月還沒有支出紀錄</div>}
           <div className="bar-chart">
-            {grouped.map(g => (
+            {expenseDayGroups.map(g => (
               <div className="bar-col" key={g.date}>
                 <div className="bar-amt">{g.total >= 1000 ? Math.round(g.total/1000)+"k" : g.total}</div>
                 <div className="bar-fill" style={{height: Math.max(4, (g.total / maxDayTotal) * 78) + "px"}}></div>
-                <div className="bar-date">{g.date.slice(3)}</div>
+                <div className="bar-date">{g.date.slice(8)}</div>
               </div>
             ))}
           </div>
@@ -483,6 +861,7 @@ function Ledger(){
 
         <div className="lb-section">
           <div className="lb-section-title">💳 付款方式</div>
+          {payTotals.length === 0 && <div className="lb-empty">這個月還沒有支出紀錄</div>}
           <div className="pay-list">
             {payTotals.map(([pay,amt]) => (
               <div className="pay-row" key={pay}>
@@ -495,11 +874,15 @@ function Ledger(){
         </div>
 
         <div className="lb-section">
-          <div className="lb-section-title">✏️ 新增一筆</div>
+          <div className="lb-section-title">✏️ {editingId ? "編輯這一筆" : "新增一筆"}</div>
           <div className="lb-form">
+            <div className="type-toggle">
+              <button type="button" className={"type-pill expense" + (form.type==="expense"?" active":"")} onClick={()=>setType("expense")}>💸 支出</button>
+              <button type="button" className={"type-pill income" + (form.type==="income"?" active":"")} onClick={()=>setType("income")}>💰 收入</button>
+            </div>
             <div>
               <label>日期</label>
-              <input value={form.date} onChange={e=>setForm({...form,date:e.target.value})} placeholder="08/20" />
+              <input type="date" value={form.date} onChange={e=>setForm({...form,date:e.target.value})} />
             </div>
             <div>
               <label>金額 (NT$)</label>
@@ -512,7 +895,7 @@ function Ledger(){
             <div className="full">
               <label>分類</label>
               <div className="cat-picker">
-                {CATS.map(c => (
+                {currentCats.map(c => (
                   <button
                     key={c.name}
                     className={"cat-pill" + (form.category===c.name ? " active" : "")}
@@ -524,18 +907,59 @@ function Ledger(){
               </div>
             </div>
             <div className="full">
-              <label>付款方式</label>
+              <label>{form.type==="income" ? "入帳方式" : "付款方式"}</label>
               <select value={form.payment} onChange={e=>setForm({...form,payment:e.target.value})}>
                 {PAYMENTS.map(p=><option key={p} value={p}>{p}</option>)}
               </select>
             </div>
-            <button className="lb-add-btn" onClick={addEntry}>＋ 記一筆</button>
+            <button className={"lb-add-btn" + (form.type==="income" ? " income-mode" : "")} onClick={submitForm}>
+              {editingId ? "💾 儲存修改" : "＋ 記一筆"}
+            </button>
+            {editingId && <button className="lb-cancel-btn" onClick={cancelEdit}>取消編輯</button>}
+          </div>
+        </div>
+
+        <div className="lb-section">
+          <div className="section-toggle" onClick={()=>setShowCatManage(v=>!v)}>
+            <div className="lb-section-title" style={{margin:0}}>🏷️ 分類管理</div>
+            <span className="chev">{showCatManage ? "收合 ▲" : "展開 ▼"}</span>
+          </div>
+          {showCatManage && (
+            <div style={{marginTop:12}}>
+              <div className="cat-manage-tabs">
+                <button className={"cat-manage-tab"+(catManageType==="expense"?" active":"")} onClick={()=>setCatManageType("expense")}>支出分類</button>
+                <button className={"cat-manage-tab"+(catManageType==="income"?" active":"")} onClick={()=>setCatManageType("income")}>收入分類</button>
+              </div>
+              <div className="cat-manage-list">
+                {categories[catManageType].map(c => (
+                  <div className="cat-manage-row" key={c.name}>
+                    <span className="cm-swatch" style={{background:c.color}}></span>
+                    <span className="cm-name">{c.emoji} {c.name}</span>
+                    <button className="cm-del" onClick={()=>deleteCategory(catManageType, c.name)}>刪除</button>
+                  </div>
+                ))}
+              </div>
+              <div className="cat-add-row">
+                <input className="emoji-input" type="text" placeholder="🏷️" value={newCat.emoji} onChange={e=>setNewCat({...newCat, emoji:e.target.value})} />
+                <input type="text" placeholder="分類名稱" value={newCat.name} onChange={e=>setNewCat({...newCat, name:e.target.value})} />
+                <input type="color" value={newCat.color} onChange={e=>setNewCat({...newCat, color:e.target.value})} />
+                <button className="cat-add-btn" onClick={addCategory}>＋新增</button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="lb-section">
+          <div className="lb-section-title">🗄️ 資料備份</div>
+          <div className="backup-row">
+            <button className="backup-btn" onClick={doExport}>📤 匯出備份</button>
+            <button className="backup-btn" onClick={()=>{setShowImport(true); setImportError("");}}>📥 匯入備份</button>
           </div>
         </div>
 
         <div className="lb-section">
           <div className="lb-section-title" style={{justifyContent:"space-between"}}>
-            <span>📒 {filterCat ? `${CAT_MAP[filterCat].emoji} ${filterCat} 明細` : "明細"}</span>
+            <span>📒 {filterCat ? `${(CAT_MAP[filterCat]||{}).emoji||""} ${filterCat} 明細` : "明細"}</span>
             {filterCat && (
               <button
                 onClick={()=>setFilterCat(null)}
@@ -544,23 +968,26 @@ function Ledger(){
             )}
           </div>
           {filteredGroups.length === 0 && <div className="lb-empty">這個分類還沒有紀錄</div>}
-          {[...filteredGroups].reverse().map(g => (
+          {filteredGroups.map(g => (
             <div className="day-group" key={g.date}>
               <div className="day-head">
-                <b>{g.date}</b>
-                <span>-{g.total.toLocaleString()}</span>
+                <b>{g.date.slice(5)}</b>
+                <span style={{color: g.net<0 ? undefined : "var(--income-deep)", fontWeight:700}}>
+                  {g.net>=0 ? "+" : "-"}{Math.abs(g.net).toLocaleString()}
+                </span>
               </div>
               {g.items.map(e => {
-                const c = CAT_MAP[e.category] || {color:"var(--c-other)", emoji:"✨"};
+                const c = CAT_MAP[e.category] || {color:"#9FE0D4", emoji:"✨"};
+                const isIncome = e.type === "income";
                 return (
-                  <div className="entry-row" key={e.id}>
+                  <div className="entry-row" key={e.id} onClick={()=>startEdit(e)}>
                     <span className="entry-dot" style={{background:c.color}}></span>
                     <div className="entry-main">
                       <div className="entry-item">{c.emoji} {e.item}</div>
                       <div className="entry-meta">{e.category} · {e.payment}</div>
                     </div>
-                    <div className="entry-amt">-{e.amount.toLocaleString()}</div>
-                    <button className="entry-del" onClick={()=>removeEntry(e.id)}>✕</button>
+                    <div className={"entry-amt" + (isIncome ? " income" : "")}>{isIncome?"+":"-"}{e.amount.toLocaleString()}</div>
+                    <button className="entry-del" onClick={(ev)=>{ev.stopPropagation(); removeEntry(e.id);}}>✕</button>
                   </div>
                 );
               })}
@@ -569,6 +996,37 @@ function Ledger(){
         </div>
 
       </div>
+
+      {showExport && (
+        <div className="modal-overlay" onClick={()=>setShowExport(false)}>
+          <div className="modal-box" onClick={ev=>ev.stopPropagation()}>
+            <div className="modal-title">📤 匯出備份</div>
+            <div className="modal-hint">這是你全部的記帳資料(所有月份)。點「複製」貼到 LINE 傳給自己、存 Notes,或直接下載檔案存起來。</div>
+            <textarea className="modal-textarea" readOnly value={exportPayload()} onFocus={e=>e.target.select()}></textarea>
+            {copyMsg && <div className="modal-hint" style={{color:"var(--income-deep)", fontWeight:700}}>{copyMsg}</div>}
+            <div className="modal-actions">
+              <button className="modal-btn-secondary" onClick={downloadExport}>下載檔案</button>
+              <button className="modal-btn-primary" onClick={copyExport}>複製文字</button>
+            </div>
+            <button className="modal-btn-secondary" style={{border:"1.5px solid var(--line)"}} onClick={()=>setShowExport(false)}>關閉</button>
+          </div>
+        </div>
+      )}
+
+      {showImport && (
+        <div className="modal-overlay" onClick={()=>setShowImport(false)}>
+          <div className="modal-box" onClick={ev=>ev.stopPropagation()}>
+            <div className="modal-title">📥 匯入備份</div>
+            <div className="modal-hint">把之前匯出的 JSON 內容整段貼進來,會自動合併(同 id 以匯入的為準,不會刪掉現有資料)。</div>
+            <textarea className="modal-textarea" placeholder="貼上 JSON..." value={importText} onChange={e=>setImportText(e.target.value)}></textarea>
+            {importError && <div className="modal-error">{importError}</div>}
+            <div className="modal-actions">
+              <button className="modal-btn-secondary" onClick={()=>setShowImport(false)}>取消</button>
+              <button className="modal-btn-primary" onClick={doImport}>匯入</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
